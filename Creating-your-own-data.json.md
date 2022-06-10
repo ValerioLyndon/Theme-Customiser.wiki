@@ -18,9 +18,9 @@ The JSON file, henceforth referred to as the data json or simply "data", contain
   }
 }
 ```
-This declares the theme "My Theme" with the ID "mytheme". The name is used for display, while the ID is used in various parts of the code. Ideally, you shouldn't ever change the ID or users trying to re-use settings may encounter issues. We also have a URL which contains our CSS and the list type it applies to.
+This declares a theme with the ID "mytheme" and the `name` "My Theme". The name is used for display, while the ID is used in various parts of the code. Ideally, you shouldn't ever change the ID or else users trying to re-use settings may encounter issues. We also have `css` with a URL which contains our theme code, and the `type` of list the CSS will apply to.
 
-If you save this as a .JSON file and skip to "Using your JSON with the customiser" then it should work right now, but there is a lot still to cover if you want user-editable options, mods, or anything of the sort. If you want those, read on!
+If you were to save this as a .JSON file and skip to "Using your JSON with the customiser" then it should work right now, but there is a lot still to cover if you want user-editable options, mods, or anything of the sort. If you want those, read on!
 
 ## More theme options
 
