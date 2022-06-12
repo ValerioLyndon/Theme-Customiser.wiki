@@ -1,5 +1,9 @@
 This information is not complete yet, although there may be some information here as I slowly fill it out. Thanks for your patience.
 
+**DISCLAIMER**
+
+All information and functionality listed here is subject to major changes until the code is officially at "version 1.0". 
+
 ***
 
 # Preface
@@ -36,20 +40,112 @@ First off, you should know you can add as many themes as you want in this JSON. 
 }
 ```
 
-Themes also can have quite a few more options, we only showed the necessary ones earlier. **A full list of theme options are as follows:**
+Themes also can have quite a few more options, we only showed the necessary ones earlier. 
+
+### List of theme options
 ```
 "name"    // REQUIRED. any name text.
-"author"  // optional. author name. currently unused
+"author"  // optional. author name. currently unused.
 "css"     // REQUIRED. a URL to the theme code, or the code itself (I would really recommend just linking to the code though).
-"type"    // REQUIRED. the list type this theme applies to. Either "modern" or "classic".
-"help"    // optional. a URL for users to visit and get help. GitHub, a forum thread, or whatever
+"type"    // REQUIRED. the list type this theme applies to. either "modern" or "classic". currently unused.
+"help"    // optional. a URL for users to visit and get help. GitHub, a forum thread, or whatever.
 "columns" // optional. recommended list columns. covered in more detail later.
 "options" // optional. simple theme options/changes. covered in more detail later.
 "mods"    // optional. optional additional code. covered in more detail later.
 ```
 
+## Adding Recommended List Columns
 
-***
+Some themes work great with all list columns. Many others don't, and that's alright! To let users know what columns you recommend being enabled, you can add a "columns" set to your theme.
+```
+{
+    "myTheme": {
+        ...
+        "columns": {
+            "mode": "whitelist", // optional
+            "animelist": [], // required
+            "mangalist": [] // required
+        }
+    }
+}
+```
+
+The columns section comprises a dictionary with three keys: `mode`, `animelist`, and `mangalist`. The `animelist` and `mangalist` keys each comprise an array of theme columns. Columns must be typed out exactly as they appear on the MyAnimeList [list settings](https://myanimelist.net/editprofile.php?go=listpreferences) page. The `mode` is optional and allows the choice between "whitelist" and "blacklist" functionality. Whitelist (default) means your listed columns are the only ones recommended. Blacklist mode is the opposite, meaning your listed columns are the only ones not recommended.
+
+# Adding Theme Options
+
+todo
+
+The `options` section contains a set of option dictionaries. Each option key must be unique from other options, mods, and mod options. **Do not re-use IDs**.
+```
+{
+    "myTheme": {
+        ...
+        "options": {
+            "myOption": {
+                "name": "My Option", // required,
+                "description": "This is an option." // optional
+                "type": "text", // required
+                "replacements": [["replacethis", "{{{insert}}}"]] // required* (see option types for more info),
+                "default": "" // optional
+            },
+            "myOption2": {
+                ...
+            }
+        }
+    }
+}
+```
+
+Options have similar options to other entries such as `name` and `description` fields. More importantly, they have `type` and `replacements` keys that control how the option functions.
+
+> `Description` fields can contain some light BBCode. See the [**BBCode**](#bbcode) section for more info.
+
+## Type
+
+There are various valid `type` values, and each will change how the option works and what other keys you will need or even how they operate. Most importantly, this will provide the user with the correct tool to modify the option.
+
+### List of types
+```
+text     // provides a basic text field.
+textarea // provides an expandable, multi-line text field.
+color    // provides a color selector. currently, this is in the form of a text field.
+toggle   // provides a simply on/off switch. 
+select   // provides a dropdown menu with preset choices.
+```
+`Text` and `textarea` types also allow subtypes, or 'qualifiers'. These can be specified by adding a slash and then the subtype. For example: `text/image_url` or `textarea/content`.
+
+Subtypes provide extra features to both the user and you, the theme developer, that are useful for specific use-cases. This includes special formatting for the code to prevent issues, warnings to the user about their errors, and more.
+
+### List of subtypes
+```
+content // formats the output to be a valid value for css "content" properties.
+image_url // formats the output to a url() format and warns the user about url errors.
+size // expects a valid CSS size. warns the user about potential errors.
+value // indicates that a css value is expected. 
+```
+There's also the mythical subsubtypes, or 'subqualifiers'. I promise that's as crazy as we get though. These are indiciated in the same way as subtypes, with another slash: `text/value/background-position`.
+
+Presently, only the `value` subtype allows a subqualifier. This subqualifier accepts any CSS property (must be typed exactly) and adds a link to the Mozilla docs page for a specific CSS property value.
+
+## Replacements
+
+todo
+
+The "replacements" entry is an array of replacement pairs. The first item of a pair will be the string the customiser searches for, and the second item will be used to replace the found string. You may also use regular expressions by writing "RegExp/" at the beginning of the first string  (case-sensitive, must be this exact string as shown). You are also able to use capture groups in RegEx pairs as normal with $1, $2, etc in the second string.
+
+## Help & Tricks
+
+To add something to the end, use this regex
+
+To replace everything, use this regex.
+
+Replacements only apply to the mod/option it is on
+
+
+# Adding Modifications (Mods)
+
+todo
 
 # Using your JSON with the customiser
 
@@ -61,11 +157,19 @@ todo
 
 todo
 
-Description fields can contain some light BBCode. The BBCode format is the same as [MyAnimeList's](https://myanimelist.net/info.php?go=bbcode), however the theme customiser only supports a select few: bold `[b][/b]`, italic `[i][/i]`, underline `[u][/u]`, strikethrough `[s][/s]`, and lists `[list][*]item[/list]`. New-lines should be styled simply as `\n`.
+
 
 ***
 
 # Notes
+
+## BBCode
+
+For fields that support it, the BBCode format is the same as [MyAnimeList's](https://myanimelist.net/info.php?go=bbcode), however the theme customiser only supports a select few: bold `[b][/b]`, italic `[i][/i]`, underline `[u][/u]`, strikethrough `[s][/s]`, and lists `[list][*]item[/list]`. New-lines should be styled simply as `\n`.
+
+Currently, only various `description` fields support BBCode.
+
+## References & Help
 
 If you need any further references or help with JSON I would refer you to:
 * [My Own Theme JSON]()
