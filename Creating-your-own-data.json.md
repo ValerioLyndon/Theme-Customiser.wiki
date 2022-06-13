@@ -44,14 +44,15 @@ Themes also can have quite a few more options, we only showed the necessary ones
 
 ### List of theme options
 ```
-"name"    // REQUIRED. any name text.
-"author"  // optional. author name. currently unused.
-"css"     // REQUIRED. a URL to the theme code, or the code itself (I would really recommend just linking to the code though).
-"type"    // REQUIRED. the list type this theme applies to. either "modern" or "classic". currently unused.
-"help"    // optional. a URL for users to visit and get help. GitHub, a forum thread, or whatever.
-"columns" // optional. recommended list columns. covered in more detail later.
-"options" // optional. simple theme options/changes. covered in more detail later.
-"mods"    // optional. optional additional code. covered in more detail later.
+"name"     // REQUIRED. any name text.
+"author"   // optional. author name. displayed in footer.
+"css"      // REQUIRED. a URL to the theme code, or the code itself (I would really recommend just linking to the code though).
+"type"     // REQUIRED. the list type this theme applies to. either "modern" or "classic". currently unused.
+"supports" // optional. an array of lists this theme supports. valid values "animelist" and "mangalist".
+"help"     // optional. a URL for users to visit and get help. GitHub, a forum thread, or whatever.
+"columns"  // optional. recommended list columns. covered in more detail later.
+"options"  // optional. simple theme options/changes. covered in more detail later.
+"mods"     // optional. optional additional code. covered in more detail later.
 ```
 
 ## Adding Recommended List Columns
@@ -130,17 +131,59 @@ Presently, only the `value` subtype allows a subqualifier. This subqualifier acc
 
 ## Replacements
 
-todo
+The `replacements` key is an important tool to understand, as it connects user input from the options to your CSS. What replacements do is find a string, then replace it with a new one as defined by the options.
 
-The "replacements" entry is an array of replacement pairs. The first item of a pair will be the string the customiser searches for, and the second item will be used to replace the found string. You may also use regular expressions by writing "RegExp/" at the beginning of the first string  (case-sensitive, must be this exact string as shown). You are also able to use capture groups in RegEx pairs as normal with $1, $2, etc in the second string.
+The first thing to know is replacements have different formats depending on your option type. Specifically, replacements are different for "toggle" and "select" options. See their sections for more info. For now we will cover the most common formats which are `text`, `textarea`, and `color` types. In this case, replacements are a simple array of replacement pairs (array of arrays). The first item of a pair will be the string the customiser searches for, and the second item will be used to replace the found string. Here's a visualisation of both a single replacement and multi replacement:
+```
+replacements: [["this text will be found", "this text will replace it"]]
+OR
+replacements: [
+    ["replace me!", "i have been replaced."],
+    ["also replace me!", "i have also been replaced."]
+]
+```
+> It is important to note that replacements are always global. As in, they replace **all** instances of the string they find. [Have feedback?](https://github.com/ValerioLyndon/Theme-Customiser/issues/new/choose)
 
-## Help & Tricks
+You want to use the input from the text fields the user is entering, right? This can be done by placing any number of `{{{insert}}}` texts in the replacement string. As an example, let's replace the background-size with our users' input:
+```
+replacements: [["background-size: cover", "background-size: {{{insert}}}"]]
+```
 
-To add something to the end, use this regex
+And on a final note, replacements will generally be strings, but you may also use regular expressions if you need a bit more power. To use a regular expression, begin the find string with `RegExp/` (case-sensitive, must be this exact string as shown). You are also able to use capture groups as you would normally in RegEx pairs with $1, $2, etc in the second string. Try to avoid regular expressions unless you really need them as they can easily slow things down. With that said, here's an example of how to use them. Here, we capture the colour value of a property and add in a new border-color property with the same value.
+```
+replacements: [["RegExp/color: (.*?);", "color: $1; border-color: $1;"]]
+```
+> Please note that since these are still JSON strings, you will have to double-escape a lot of the Regex characters. For instance `\s` will become `\\s`.
 
-To replace everything, use this regex.
+### Replacement Notes & Tricks
 
-Replacements only apply to the mod/option it is on
+Replacements only apply to the mod/option they are a child of. So even if you select the entire code with a regex `.*`, it will only change the mod code and your theme code will remain untouched.
+
+Here are some useful regex's if you aren't acquainted with them:
+- To add something to the end, use this regex: `["RegExp/$", "I am placed at the end!"]`
+- To add something to the start, use this regex: `["RegExp/^", "I am placed at the start!"]`
+- To replace everything, use this regex:  `["RegExp/^[\\s\\S\\n]*$", "I am the only text that exists now."]`
+
+## "Toggle" Options
+
+
+
+Options work a little 
+
+## "Select" Options
+
+```
+"myOption": {
+                "name": "My Option", // required,
+                "description": "This is an option." // optional
+                "type": "text", // required
+                "replacements": [["replacethis", "{{{insert}}}"]] // required* (see option types for more info),
+                "selections":
+                    "opt1": {
+                        "label": "Option 1"
+                "default": "" // optional
+            },
+```
 
 
 # Adding Modifications (Mods)
