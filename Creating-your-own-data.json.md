@@ -12,7 +12,7 @@ To use your own list designs with the customiser, you will need a JSON file that
 
 # Getting Started
 
-The JSON file, henceforth referred to as the data json or simply "data", contains a list of themes and all their options. A most simple example would look something like this:
+The JSON file contains a list of themes and all their options. Here's a minimalist functioning example:
 ```
 {
   "mytheme": {
@@ -188,7 +188,100 @@ Options work a little
 
 # Adding Modifications (Mods)
 
-todo
+The `mods` section contains a set of mod dictionaries. Each mod key must be unique from other mods, options, and mod options. **Do not re-use IDs**.
+```
+{
+    "myTheme": {
+        ...
+        "mods": {
+            "myMod": {
+                "name": "",        // REQUIRED
+                "description": "", // optional
+                "css": {},         // optional. Use instead of "url"
+                "requires": [],    // optional
+                "conflicts": [],   // optional
+                "url": "",         // optional. Use instead of "css"
+                "options": {},     // optional
+                "tags": []         // optional
+            },
+            "myMod2": {
+                ...
+            }
+        }
+    }
+}
+```
+As a quick summary of all these keys:
+- `name` and `description` provide user-facing info.
+- `css` adds new code to the final CSS output.
+- `requires` lists mods that are required for this mod to function.
+- `conflicts` lists mods that cannot work with this mod.
+- `url` provides a user-facing link to be clicked on and visited.
+- `options` provides various user-changable mod options.
+- `tags` is a list of relevant keywords.
+
+Let's dive into these keys in more depth.
+
+## CSS
+
+Adding CSS is an important part of modding, of course. The `css` key contains a dictionary with three possible keys.
+- The `bottom` key places your code below everything else.
+- The `top` key places your code above everything else.
+- And the `import` key places your code above all regular code, but below all other @\import statements.
+
+Most of the time, you will probably be using the `bottom` key. 
+
+The value for all these keys is either a URL that links to a CSS file, or plain CSS.
+
+
+Here's an example of a functioning CSS key:
+```
+"css": {
+    "bottom": "http://example.com/mymod.css"
+}
+```
+And here's an example of a more detailed key with both an import and some regular code.
+```
+"css": {
+    "import": "@\import \"http://example.com/mymod.css\";",
+    "bottom": ".selector { property: value; }"
+}
+```
+
+## Mod Options
+
+Mod options follow the exact same format as theme options. See [Adding Theme Options](#adding-theme-options) for help.
+
+## Requirements and Conflicts
+
+The `requires` and `conflicts` keys are two sides of the same coin. They both contain arrays of mod IDs. You must use the ID and **not** the name of the mod, or else it will not work.
+
+Here's a code example:
+```
+"requires": ["exampleVariables", "exampleEnabler"],
+"conflicts": ["exampleConflict"]
+```
+
+> The `conflicts` option should be set for **both** mods, or else it will only be applied one way.
+
+## URL Mods, i.e Guided Mods
+
+The `url` key accepts a string containing a URL. This allows adding a link to another website or resource that will be displayed in place of a CSS toggle. Using this, you can add links to install guides or other resources. Here's it in use:
+```
+"url": "https://example.com/myguide.html"
+```
+
+The purpose of this key is to allow designers to reference adding mods that are too complicated for a simple on/off switch or require external resources such as browser extensions. You can also link helpful guides.
+
+> This will take the place of the regular on/off toggle for CSS, meaning any `css` key on the same mod as a `url` value will be ignored.
+
+> This **does not** add any CSS to the theme output and should not be confused with the `css` key. [Have feedback?](https://github.com/ValerioLyndon/Theme-Customiser/issues/new/choose)
+
+## Mod Tags
+
+The `tags` key is a simple array of strings. These strings should be descriptive keywords that can assist users to find the mods that most interest them. These tags will be displayed on the customiser GUI for the user to browse through.
+
+If you only have a few mods or don't think users need this functionality, feel free to skip using this entirely.
 
 # Using your JSON with the customiser
 
