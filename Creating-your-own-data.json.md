@@ -285,9 +285,11 @@ If you only have a few mods or don't think users need this functionality, feel f
 
 # Using your JSON with the customiser
 
-todo
-
-`https://valeriolyndon.github.io/Theme-Customiser/?theme=mytheme&data=https://mywebsite.com/data.json`
+You've completed your JSON? Great, then it's time to use it with the customiser. First, you will need to host your JSON file on a website, either your own or a file host such as Dropbox. Once you've hosted it, grab the direct URL to your JSON. Place this direct link into a "data" URL parameter and type a theme key from the JSON in the "theme" parameter. Then you're good to go. Here's an example:
+```
+https://valeriolyndon.github.io/Theme-Customiser/?data=https://mywebsite.com/data.json&theme=mytheme
+```
+> Browsing functionality is planned, meaning the theme parameter won't be required in the future. See issue [#6](/ValerioLyndon/Theme-Customiser/issues/6).
 
 ***
 
