@@ -1,8 +1,12 @@
-This information is not complete yet, although there may be some information here as I slowly fill it out. Thanks for your patience.
+# Project WIP
 
-**DISCLAIMER**
+This information is not complete yet! What information IS here should be correct, but there will be holes until I fill them. Thanks for your patience.
 
-All information and functionality listed here is subject to major changes until the code is officially at "version 1.0". 
+Additionally, all information and functionality listed here is subject to major changes. **There WILL be formatting changes** in the JSON. If you wish to use the customiser while it is still in beta, I recommend [[Creating your own instance of the customiser.|Creating-your-own-instance-of-the-customiser.]] This will prevent your JSON from breaking every time this project is updated. Once this project is out of beta, the formatting should no longer have any major changes.
+
+***
+
+***
 
 ***
 
