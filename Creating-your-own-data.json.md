@@ -64,14 +64,35 @@ Some themes work great with all list columns. Many others don't, and that's alri
         ...
         "columns": {
             "mode": "whitelist", // optional
-            "animelist": [], // required
-            "mangalist": [] // required
+            "animelist": {}, // required
+            "mangalist": {} // required
         }
     }
 }
 ```
 
-The columns section comprises a dictionary with three keys: `mode`, `animelist`, and `mangalist`. The `animelist` and `mangalist` keys each comprise an array of theme columns. Columns must be typed out exactly as they appear on the MyAnimeList [list settings](https://myanimelist.net/editprofile.php?go=listpreferences) page. The `mode` is optional and allows the choice between "whitelist" and "blacklist" functionality. Whitelist (default) means your listed columns are the only ones recommended. Blacklist mode is the opposite, meaning your listed columns are the only ones not recommended.
+The columns section comprises a dictionary with three keys: `mode`, `animelist`, and `mangalist`. The `animelist` and `mangalist` keys each comprise a dictionary of theme columns and their value. Columns must be typed out exactly as they appear on the MyAnimeList [list settings](https://myanimelist.net/editprofile.php?go=listpreferences) page.
+
+Valid values for the column keys are `true`, `false`, or `null`. True means an enabled column, false means a disabled column, and null means optional or indeterminate.
+
+The `mode` is optional and allows the choice between "whitelist", "blacklist", and "greylist" functionality. Whitelist (default) means any columns you don't list are set to `false`. Blacklist mode is the opposite, making non-listed columns `true`. Greylist mode sets all unlisted columns to `null` (indeterminate).
+
+Here's an example of a filled-out column section:
+```
+"columns": {
+    "mode": "greylist",
+    "animelist": {
+        "Image": true,
+        "Score": true,
+        "Progress": true
+    },
+    "mangalist": {
+        "Image": true,
+        "Score": true,
+        "Chapters": true
+    }
+}
+```
 
 # Adding Theme Options
 
