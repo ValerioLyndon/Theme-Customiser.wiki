@@ -50,6 +50,7 @@ Themes also can have quite a few more options, we only showed the necessary ones
 ```
 "name"     // REQUIRED. any name text.
 "author"   // optional. author name. displayed in footer.
+"image"    // optional. a URL to an image which displays on the browse page.
 "css"      // REQUIRED. a URL to the theme code, or the code itself (I would really recommend just linking to the code though).
 "type"     // REQUIRED. the list type this theme applies to. either "modern" or "classic". currently unused.
 "supports" // optional. an array of lists this theme supports. valid values "animelist" and "mangalist".
