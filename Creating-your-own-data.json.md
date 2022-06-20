@@ -339,6 +339,6 @@ Currently, only various `description` fields support BBCode.
 ## References & Help
 
 If you need any further references or help with JSON I would refer you to:
-* [My Own Theme JSON]()
+* [My Own Theme JSON (GitHub)](https://valeriolyndon.github.io/MAL-Public-List-Designs/customiser.json)
 * [JSON Reference (Mozilla Docs)](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON)
 * [Learn JSON in 10 Minutes (Web Dev Simplified, YouTube)](https://youtu.be/iiADhChRriM?t=109)
