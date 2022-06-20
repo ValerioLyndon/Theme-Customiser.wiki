@@ -103,7 +103,7 @@ Here's an example of a filled-out column section:
 
 todo
 
-The `options` section contains a set of option dictionaries. Each option key must be unique from other options, mods, and mod options. **Do not re-use IDs**.
+The `options` section contains a set of option dictionaries. Each option key must be unique from other options. **Do not re-use IDs**.
 ```
 {
     "myTheme": {
@@ -214,7 +214,7 @@ Options work a little
 
 # Adding Modifications (Mods)
 
-The `mods` section contains a set of mod dictionaries. Each mod key must be unique from other mods, options, and mod options. **Do not re-use IDs**.
+The `mods` section contains a set of mod dictionaries. Each mod key must be unique from other mods. **Do not re-use IDs**.
 ```
 {
     "myTheme": {
