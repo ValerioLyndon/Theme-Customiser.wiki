@@ -26,7 +26,7 @@ The JSON file contains a list of themes and all their options. Here's a minimali
   }
 }
 ```
-This declares a theme with the ID "mytheme" and the `name` "My Theme". The name is used for display, while the ID is used in various parts of the code. Ideally, you shouldn't ever change the ID or else users trying to re-use settings may encounter issues. We also have `css` with a URL which contains our theme code, and the `type` of list the CSS will apply to.
+This declares a theme with the ID "mytheme" and the `name` "My Theme". The name is used for display, while the ID is used in various parts of the code. The ID should be a lowercase, alphanumeric set of characters. Ideally, you shouldn't ever change the ID or else users trying to re-use settings may encounter issues. We also have `css` with a URL which contains our theme code, and the `type` of list the CSS will apply to.
 
 If you were to save this as a .JSON file and skip to "Using your JSON with the customiser" then it should work right now, but there is a lot still to cover if you want user-editable options, mods, or anything of the sort. If you want those, read on!
 
