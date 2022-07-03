@@ -1,0 +1,81 @@
+# Project WIP
+
+All information and functionality listed here is subject to major changes. **There WILL be formatting changes** in the JSON. If you wish to use the customiser while it is still in beta, I recommend [[Creating your own instance of the customiser.|Creating-your-own-instance-of-the-customiser.]] Once this project is out of beta, the formatting should no longer have any major changes.
+
+***
+
+***
+
+***
+
+# Preface
+
+A collection JSON allows you to create sets of themes that users can browse through on the main page. These collections link to theme JSONs which will do the actual customisation of themes.
+
+# Creating the JSON
+
+The format of collections is very similar to a theme JSON, but with multiple entries and less information. The basic layout of any collection is a dictionary that contains:
+
+- A `json_version` key with a float value.
+- A `themes` key with an array of dictionaries for each theme.
+
+A collection can contain as many themes as you want.
+
+Here's a visual example:
+```
+{
+    "json_version": 0.2,
+    "themes": [
+        {
+            "name": "My Theme",
+            "author": "Your Name Here",
+            "type": "modern",
+            "url": "https://example.com/theme.json"
+        }
+    ]
+}
+```
+
+The "json_version" allows for backwards compatibility with older JSON. If you are creating a new JSON, you should set this to the current version available, which is `0.2` right now. All the information on this page is based on this version.
+
+The `themes` key is an array of dictionaries. Each dictionary contains a set of information about the theme. Here is a full list of keys:
+
+| Key | Value | Required |
+| --- | --- | --- |
+| name | string | recommended |
+| author | string | no |
+| image | url string | no |
+| type | "modern" or "classic" | no |
+| url | url string, linking to the theme JSON | yes |
+
+And an example of a filled-out theme:
+```
+{
+    "name": "Clarity",
+    "author": "Valerio Lyndon",
+    "image": "https://i.imgur.com/6nh4NhC.png",
+    "type": "modern",
+    "url": "./tests.nfp/clarity.json"
+}
+```
+
+These fields should all act the same as the identical fields in [[the theme JSON|Creating-your-own-theme-JSON]]. While these fields *can* be set differently from each other, it is recommended to keep them the same to be clear to the user.
+
+# Using the JSON
+
+Once you've completed your JSON, you can use it with the customiser. First, you will need to host your JSON file on a website: either your own, or a file host such as Dropbox. Once you've hosted it, grab the direct URL to your JSON. Place this direct link into a `c` URL parameter on the main customiser page. Here's an example:
+```
+https://valeriolyndon.github.io/Theme-Customiser/?c=https://valeriolyndon.github.io/Theme-Customiser/assets/collection.json
+```
+
+***
+
+# Notes
+
+## References & Help
+
+If you need any further references or help with the customiser format or JSON I would refer you to:
+* [Example Collection JSON (GitHub)](https://valeriolyndon.github.io/Theme-Customiser/assets/collection.json)
+* [My Own Theme JSON (GitHub)](https://valeriolyndon.github.io/MAL-Public-List-Designs/customiser.json)
+* [JSON Reference (Mozilla Docs)](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON)
+* [Learn JSON in 10 Minutes (Web Dev Simplified, YouTube)](https://youtu.be/iiADhChRriM?t=109)
