@@ -1,6 +1,6 @@
 # Project WIP
 
-All information and functionality listed here is subject to major changes. **There WILL be formatting changes** in the JSON. If you wish to use the customiser while it is still in beta, I recommend [[Creating your own instance of the customiser.|Creating-your-own-instance-of-the-customiser.]] Once this project is out of beta, the formatting should no longer have any major changes.
+This information is up-to-date as of JSON v0.2. However, this project is still WIP and all information and functionality listed here is subject to major changes. If you wish to use the customiser while it is still in beta, I recommend [[Creating your own instance of the customiser.|Creating-your-own-instance-of-the-customiser.]] Once the JSON is past v1.0, the formatting should no longer have any major changes.
 
 ***
 
