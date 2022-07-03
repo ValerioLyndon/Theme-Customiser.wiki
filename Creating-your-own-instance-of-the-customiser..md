@@ -2,7 +2,7 @@ As a list designer, you may wish to run your own instance of this customiser. As
 
 ### The Benefits
 
-- You will not have to worry about changes to the customiser breaking your theme JSON.
+- You will not have to worry about changes to the customiser modifying how your theme works or seeing 'json out of date' messages.
 - You will have full control over your own theme customisation. Make a custom JSON format, restyle it, do what you want!
 
 ### The Downsides
