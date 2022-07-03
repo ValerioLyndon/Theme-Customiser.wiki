@@ -1,6 +1,6 @@
 Welcome to the Theme-Customiser wiki!
 
-If you're a list designer wanting to use this with your own design, check out [[Creating your own data.json|Creating-your-own-data-json]].
+If you're a list designer wanting to use this with your own design, check out [[Creating your own theme JSON|Creating-your-own-theme-JSON]].
 
 ### Current Feature-set
 
