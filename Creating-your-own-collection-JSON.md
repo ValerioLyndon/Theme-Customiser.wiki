@@ -55,7 +55,7 @@ And an example of a filled-out theme:
     "author": "Valerio Lyndon",
     "image": "https://i.imgur.com/6nh4NhC.png",
     "type": "modern",
-    "url": "./tests.nfp/clarity.json"
+    "url": "https://valeriolyndon.github.io/MAL-Public-List-Designs/Clarity Theme/clarity.json"
 }
 ```
 
