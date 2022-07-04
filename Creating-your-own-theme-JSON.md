@@ -143,6 +143,8 @@ The `options` section contains a set of option dictionaries. You may have as man
 
 The `name` and `description` fields function the same as any other names or descriptions with your basic text input. More importantly, you will find the `type`, `replacements`, `default`, and sometimes `selections` keys that control how the option functions.
 
+Each option **must** have a `type`. The `name` and `description` are recommended, but optional, while the other keys will vary depending on the `type`.
+
 > `Description` fields can contain some light BBCode. See the [**BBCode**](#bbcode) section for more info.
 
 ## Type
