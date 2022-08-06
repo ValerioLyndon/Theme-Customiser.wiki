@@ -75,7 +75,7 @@ https://valeriolyndon.github.io/Theme-Customiser/?c=https://valeriolyndon.github
 ## References & Help
 
 If you need any further references or help with the customiser format or JSON I would refer you to:
-* [Example Collection JSON (GitHub)](https://valeriolyndon.github.io/Theme-Customiser/assets/collection.json)
+* [Example Collection JSON (GitHub)](https://valeriolyndon.github.io/Theme-Customiser/json/collection_example.json)
 * [My Own Theme JSON (GitHub)](https://valeriolyndon.github.io/MAL-Public-List-Designs/customiser.json)
 * [JSON Reference (Mozilla Docs)](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON)
 * [Learn JSON in 10 Minutes (Web Dev Simplified, YouTube)](https://youtu.be/iiADhChRriM?t=109)
