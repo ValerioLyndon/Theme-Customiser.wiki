@@ -1,6 +1,6 @@
 # Project WIP
 
-This information is up-to-date as of JSON v0.2. However, this project is still WIP and all information and functionality listed here is subject to major changes. If you wish to use the customiser while it is still in beta, I recommend [[Creating your own instance of the customiser.|Creating-your-own-instance-of-the-customiser.]] Once the JSON is past v1.0, the formatting should no longer have any major changes.
+This information is mostly up-to-date as of JSON v0.3. However, this project is still WIP and all information and functionality listed here is subject to major changes. If you wish to use the customiser while it is still in beta, I recommend [[Creating your own instance of the customiser.|Creating-your-own-instance-of-the-customiser.]] Once the JSON is past v1.0, the formatting should no longer have any major changes.
 
 ***
 
@@ -313,7 +313,7 @@ The `mods` section contains a set of mod dictionaries. Each mod ID must be uniqu
 | conflicts | array of mod ID strings. | optional |
 | url | url string. | optional. Use instead of "css" |
 | options | dictionary of option dictionaries. | optional |
-| tags | array of strings. | optional |
+| tags | array of strings, or dictionary of arrays of strings. | optional |
 
 Let's dive into these keys in more depth, beginning with...
 
@@ -389,9 +389,11 @@ URL keys should be used **in place of** the `css` key, not at the same time. The
 
 ## Mod Tags
 
-The `tags` key is a simple array of strings. These strings should be descriptive keywords that can assist users to find the mods that most interest them. These tags will be displayed on the customiser GUI for the user to browse through.
+The `tags` key at it's most simple is an array of strings. These strings should be descriptive keywords that can assist users to find the mods that most interest them. These tags will be displayed on the customiser GUI for the user to browse through.
 
 If you only have a few mods or don't think users need this functionality, feel free to skip using this entirely.
+
+For more detailed functionality, see the duplicate `Tags` key in the [Colletion JSON](https://github.com/ValerioLyndon/Theme-Customiser/wiki/Creating-your-own-collection-JSON#theme-tags).
 
 # Using your JSON with the customiser
 
