@@ -1,6 +1,6 @@
 # Project WIP
 
-This information is up-to-date as of JSON v0.2. However, this project is still WIP and all information and functionality listed here is subject to major changes. If you wish to use the customiser while it is still in beta, I recommend [[Creating your own instance of the customiser.|Creating-your-own-instance-of-the-customiser.]] Once the JSON is past v1.0, the formatting should no longer have any major changes.
+This information is up-to-date as of JSON v0.3. However, this project is still WIP and all information and functionality listed here is subject to major changes. If you wish to use the customiser while it is still in beta, I recommend [[Creating your own instance of the customiser.|Creating-your-own-instance-of-the-customiser.]] Once the JSON is past v1.0, the formatting should no longer have any major changes.
 
 ***
 
@@ -36,7 +36,7 @@ Here's a visual example:
 }
 ```
 
-The "json_version" allows for backwards compatibility with older JSON. If you are creating a new JSON, you should set this to the current version available, which is `0.2` right now. All the information on this page is based on this version.
+The "json_version" allows for backwards compatibility with older JSON. If you are creating a new JSON, you should set this to the current version available, which is `0.3` right now. All the information on this page is based on this version.
 
 The `themes` key is an array of dictionaries. Each dictionary contains a set of information about the theme. Here is a full list of keys:
 
@@ -47,6 +47,7 @@ The `themes` key is an array of dictionaries. Each dictionary contains a set of 
 | image | url string | no |
 | type | "modern" or "classic" | no |
 | url | url string, linking to the theme JSON | yes |
+| tags | array of strings, or dictionary of arrays of strings. | no |
 
 And an example of a filled-out theme:
 ```
@@ -60,6 +61,24 @@ And an example of a filled-out theme:
 ```
 
 These fields should all act the same as the identical fields in [[the theme JSON|Creating-your-own-theme-JSON]]. While these fields *can* be set differently from each other, it is recommended to keep them the same to be clear to the user.
+
+## Theme Tags
+
+The `tags` key at it's most simple is an array of strings. These strings should be descriptive keywords that can assist users to find the mods that most interest them. These tags will be displayed on the customiser GUI for the user to browse through when you have more than ~5 entries. If you only have a few mods or don't think users need this functionality, feel free to skip using this entirely.
+
+Here's an example of a tag array:
+```
+"tags": ["my tag", "It can be almost anything you want", "Hi!"]
+```
+
+For more advanced use with categorised tags, you can instead use a dictionary. This dictionary is essentially multiple tag arrays like we saw above, but with category labels. Here's an example use:
+```
+"tags": {
+  "layout": ["cover"],
+  "source": ["My Hero Academia"],
+  "other": ["my tag", "It can be almost anything you want", "Hi!"]
+}
+```
 
 # Using the JSON
 
