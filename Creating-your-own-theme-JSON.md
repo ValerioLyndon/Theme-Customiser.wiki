@@ -393,7 +393,7 @@ The `tags` key at it's most simple is an array of strings. These strings should 
 
 If you only have a few mods or don't think users need this functionality, feel free to skip using this entirely.
 
-For more detailed functionality, see the duplicate `Tags` key in the [Colletion JSON](https://github.com/ValerioLyndon/Theme-Customiser/wiki/Creating-your-own-collection-JSON#theme-tags).
+For more detailed functionality, see the duplicate `Tags` key in the [Collection JSON](https://github.com/ValerioLyndon/Theme-Customiser/wiki/Creating-your-own-collection-JSON#theme-tags).
 
 # Using your JSON with the customiser
 
