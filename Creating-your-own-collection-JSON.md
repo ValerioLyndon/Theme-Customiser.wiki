@@ -1,13 +1,3 @@
-# Project WIP
-
-This information is up-to-date as of JSON v0.3. However, this project is still WIP and all information and functionality listed here is subject to major changes. If you wish to use the customiser while it is still in beta, I recommend [[Creating your own instance of the customiser.|Creating-your-own-instance-of-the-customiser.]] Once the JSON is past v1.0, the formatting should no longer have any major changes.
-
-***
-
-***
-
-***
-
 # Preface
 
 A collection JSON allows you to create sets of themes that users can browse through on the main page. These collections link to theme JSONs which will do the actual customisation of themes.
