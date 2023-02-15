@@ -14,7 +14,7 @@ A collection can contain as many themes as you want.
 Here's a visual example:
 ```
 {
-    "json_version": 0.2,
+    "json_version": 0.3,
     "themes": [
         {
             "name": "My Theme",
@@ -54,7 +54,7 @@ These fields should all act the same as the identical fields in [[the theme JSON
 
 ## Theme Tags
 
-The `tags` key at it's most simple is an array of strings. These strings should be descriptive keywords that can assist users to find the mods that most interest them. These tags will be displayed on the customiser GUI for the user to browse through when you have more than ~5 entries. If you only have a few mods or don't think users need this functionality, feel free to skip using this entirely.
+The `tags` key at it's most simple is an array of strings. These strings should be descriptive keywords that can assist users to find the themes that most interest them. These tags will be displayed on the browser GUI when you have more than ~5 entries. If you only have a few themes or don't think users need this functionality, feel free to skip using this entirely.
 
 Here's an example of a tag array:
 ```
