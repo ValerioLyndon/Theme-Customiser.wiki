@@ -34,9 +34,10 @@ The `themes` key is an array of dictionaries. Each dictionary contains a set of 
 | --- | --- | --- |
 | name | string | recommended |
 | author | string | no |
-| image | url string | no |
 | type | "modern" or "classic" | no |
 | url | url string, linking to the theme JSON | yes |
+| image | url string | no |
+| date | string, formatted as YYYY-MM-DD | no |
 | tags | array of strings, or dictionary of arrays of strings. | no |
 
 And an example of a filled-out theme:
@@ -50,9 +51,30 @@ And an example of a filled-out theme:
 }
 ```
 
-These fields should all act the same as the identical fields in [[the theme JSON|Creating-your-own-theme-JSON]]. While these fields *can* be set differently from each other, it is recommended to keep them the same to be clear to the user.
+## Name, Author, and Type
 
-## Theme Tags
+These fields all act the same as the identical fields in [[the theme JSON|Creating-your-own-theme-JSON]]. While these fields *can* be set differently from each other, it is recommended to keep them the same to be clear to the user.
+
+## URL
+
+A direct link to a JSON theme file.
+
+> See [[hosting tips|Hosting tips.]] for help hosting files.
+
+## Image
+
+A direct link to an image file. Image will be displayed in a 16:9 format at a resolution of 240x135px. Thus, I don't recommend an image much bigger than that. Even though you are free to do what you want in your own collections, any themes in the default collections will have image sizes enforced.
+
+> [Image hosting help & tips.](https://github.com/ValerioLyndon/MAL-Public-List-Designs/wiki/Image-Hosting-Tips)
+
+## Date
+
+A string containing the release date of the theme, formatted as `YYYY-MM-DD`. This field is used for additional sort options. If even one theme in the collection has a date, the date sort will be enabled for users to use.
+```
+"date": "2022-08-14"
+```
+
+## Tags
 
 The `tags` key at it's most simple is an array of strings. These strings should be descriptive keywords that can assist users to find the themes that most interest them. These tags will be displayed on the browser GUI when you have more than ~5 entries. If you only have a few themes or don't think users need this functionality, feel free to skip using this entirely.
 
@@ -68,6 +90,13 @@ For more advanced use with categorised tags, you can instead use a dictionary. T
   "source": ["My Hero Academia"],
   "other": ["my tag", "It can be almost anything you want", "Hi!"]
 }
+```
+
+## Flags
+
+Currently, the only flags allowed are `"beta"` or `"alpha"`, to signal release states to users.
+```
+"flags": ["beta"]
 ```
 
 # Using the JSON
