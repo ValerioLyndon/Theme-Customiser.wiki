@@ -6,10 +6,12 @@ If you don't know what JSON is, it's a data format which is easy for programming
 
 **You should also know some terms:**
 - "string": Text, surrounded by double quotes. E.x: `"My text here"`.
+- "integer": A whole number. E.x: `1`, `2`, `-3`.
 - "float": A decimal number. E.x: `0.3`, `1.6`.
 - "key(s)": A named item, followed by a value. E.x: `"key": "value"`.
 - "dictionary": A set of key/value pairs separated by commas, denoted by curly braces {}.
 - "array": A set of items separated by commas, denoted by square brackets [].
+- "boolean": A value of either "true" or "false".
 
 # The Basics
 
@@ -52,6 +54,11 @@ Here is a full list of theme keys and their accepted values.
 | "help" | url string. | no |
 | "sponsor" | url string. | no |
 | "columns" | dictionary of recommended list columns. See [adding recommended list columns](#adding-recommended-list-columns). | no |
+| "cover" | boolean. | no |
+| "background" | boolean. | no |
+| "style" | array of integers. | no |
+| "category" | integer. | no |
+| "preview" | mixed dictionary. | no |
 | "options" | dictionary of option dictionaries. See [adding theme options](#adding-theme-options). | no |
 | "mods" | dictionary of mod dictionaries. See [adding modifications](#adding-modifications-mods). | no |
 
@@ -86,6 +93,34 @@ The `help` key should contain a URL for users to visit and get help. GitHub, a f
 
 The `sponsor` key should contain a URL for users to visit and support you, be that monetarily or emotionally. Patreon, Ko-Fi, your social profile, etc. It will display at the top of the page with a heart icon.
 
+### The cover & background keys
+
+Tell the Customiser whether your theme supports the default MyAnimeList uploader (`true`), or does not (`false`). This informs which Customiser features will be enabled and what install instructions will be displayed to the user.
+
+If your theme uses `url()` CSS for those features, then set these to false!
+```
+"cover": false,
+"background": false
+```
+
+### The style key
+
+Different MyAnimeList style pages have differences in their CSS. If your theme only works with one or more of these styles, list their ID numbers inside of an array. Their ID numbers are the number in their page URLs. This key informs which Customiser preview page will be displayed and what install instructions will be displayed to the user.
+
+Default behaviour assumes your theme supports all styles.
+```
+"style": [1, 2, 3, 4, 5]
+```
+
+### The category key
+
+If your theme displays best when starting on a specific category page, use this key to specify by giving it a category ID number as an integer. Users can change this setting in their [list preferences](https://myanimelist.net/editprofile.php?go=listpreferences) under "Default Status Selected". This key informs which Customiser preview page will be displayed and what install instructions will be displayed to the user.
+```
+"category": 7
+```
+
+Categories use the same numbers as the lists themselves. To find the category number, see the `status=#` text in the URL when you visit a category on your list page.
+
 ## Adding Recommended List Columns
 
 Some themes work great with all list columns. Many others don't, and that's alright! To let users know what columns you recommend being enabled, you can add a "columns" set to your theme.
@@ -114,6 +149,49 @@ Here's an example of a working column section:
         "Score": true,
         "Progress": true
     }
+}
+```
+
+## Preview Settings
+
+For those that are picky about how their theme is displayed and wish for the best first impression, there exists the `preview` theme key. This key can contain any mixture of `cover`, `background`, `style`, `category`, or `columns` keys. Treat these exactly as you would the theme keys of the same name. 
+
+When you use any of these keys inside the `preview` dictionary, it will override the base behaviour of that key inside of the preview window without changing the installation options. This is useful when you have ideal `columns` that are different from the list that your theme supports, or when your theme supports a cover image but looks best without one. This key is of course totally optional, so if you are too confused, skip it for now.
+```
+"cover": false,
+"background": false,
+"style": [1],
+"category": 7,
+"columns": {
+	"mode": "greylist",
+	"animelist": {
+		"Notes": false
+	},
+	"mangalist": {
+		"Notes": false
+	}
+},
+"preview": {
+	"category": 2,
+	"columns": {
+		"mode": "blacklist",
+		"animelist": {
+			"Studios": null,
+			"Aired Dates": null,
+			"Rating": null,
+			"Licensors": false,
+			"Storage": false,
+			"Genre": false,
+			"Demographics": false
+		},
+		"mangalist": {
+			"Magazine": null,
+			"Published Dates": null,
+			"Retail Manga": false,
+			"Genres": false,
+			"Demographics": false
+		}
+	}
 }
 ```
 
@@ -190,7 +268,7 @@ text/value/object-fit
 
 The `description` may contain any text you want. You should know that it will display a "read mode" button after a few lines, and that description fields can contain some light BBCode. See the [**BBCode**](#bbcode) section for more info.
 
-## Replacements && Selections
+## Replacements & Selections
 
 The `replacements` key is an important tool to understand, as it connects user input from the options to your CSS. What replacements do is find a string, then replace it with a new one as defined by the `type` and user input.
 
