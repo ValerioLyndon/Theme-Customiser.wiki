@@ -1,3 +1,7 @@
+*You are here:* [[Home]] > [[Creating your own JSON]] > Creating your own collection JSON
+
+***
+
 # The Basics
 
 A collection JSON allows you to create sets of themes that users can browse through on the main page. These collections link to theme JSONs which will do the actual customisation of themes.
