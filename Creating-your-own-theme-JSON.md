@@ -1,29 +1,14 @@
-# Preface
-
-To use your own list designs with the customiser, you will need a JSON file that tells the customiser how to put everything together. This page will help you to create one. Before anything else, you should know there exists a [developer mode](https://valeriolyndon.github.io/Theme-Customiser/dev) with built-in validation, preview, and dev tools. I highly recommend making use of this to help everything make sense.
-
-If you don't know what JSON is, it's a data format which is easy for programming languages to parse and understand. If you don't already know JSON, you should still be able to follow this tutorial. Just keep a close eye on the examples provided and for further help see the [linked references](#references--help). 
-
-**You should also know some terms:**
-- "string": Text, surrounded by double quotes. E.x: `"My text here"`.
-- "integer": A whole number. E.x: `1`, `2`, `-3`.
-- "float": A decimal number. E.x: `0.3`, `1.6`.
-- "key(s)": A named item, followed by a value. E.x: `"key": "value"`.
-- "dictionary": A set of key/value pairs separated by commas, denoted by curly braces {}.
-- "array": A set of items separated by commas, denoted by square brackets [].
-- "boolean": A value of either "true" or "false".
-
 # The Basics
 
 Each theme JSON is a dictionary that contains two keys:
 
-- A `json_version` key with a float value.
+- A `json_version` key.
 - A `data` key which contains the information for our theme.
 
-Here's an example of a very basic theme JSON:
+Here's an example of a simplistic theme JSON:
 ```
 {
-  "json_version": 0.2,
+  "json_version": 0.3,
   "data": {
     "name": "My Theme",
     "author": "Your Name Here",
@@ -32,9 +17,9 @@ Here's an example of a very basic theme JSON:
   }
 }
 ```
-The "json_version" allows for backwards compatibility with older JSON. If you are creating a new JSON file or updating your old one, you should set this to the current version available, which is 0.2 right now. All the information on this page is based on this version.
-
 The theme data displayed in the above example is basic and all you really need. If you were to save this as a .JSON file and skip to "Using your JSON with the customiser" then it should work right now, but there is a lot still to cover if you want user-editable options, mods, or anything of the sort. If you want those, read on!
+
+> For more info on the `json_version`, please reference [["Creating your own JSON"|Creating your own JSON]].
 
 ## Theme options in detail
 
@@ -61,6 +46,7 @@ Here is a full list of theme keys and their accepted values.
 | "preview" | mixed dictionary. | no |
 | "options" | dictionary of option dictionaries. See [adding theme options](#adding-theme-options). | no |
 | "mods" | dictionary of mod dictionaries. See [adding modifications](#adding-modifications-mods). | no |
+| "flags" | array of strings. | no |
 
 ### The type key
 
@@ -120,6 +106,13 @@ If your theme displays best when starting on a specific category page, use this 
 ```
 
 Categories use the same numbers as the lists themselves. To find the category number, see the `status=#` text in the URL when you visit a category on your list page.
+
+### The flags key
+
+Theme flags allow you to signal some extra information to the Customiser. Currently, the only flags allowed are `"beta"` or `"alpha"`, to signal release states to users.
+```
+"flags": ["beta"]
+```
 
 ## Adding Recommended List Columns
 
@@ -478,7 +471,7 @@ The `tags` key at it's most simple is an array of strings. These strings should 
 
 If you only have a few mods or don't think users need this functionality, feel free to skip using this entirely.
 
-For more detailed functionality, see the duplicate `Tags` key in the [Collection JSON](https://github.com/ValerioLyndon/Theme-Customiser/wiki/Creating-your-own-collection-JSON#theme-tags).
+For more detailed functionality, see the duplicate `Tags` key in the [Collection JSON](https://github.com/ValerioLyndon/Theme-Customiser/wiki/Creating-your-own-collection-JSON#tags).
 
 # Using your JSON with the customiser
 
@@ -496,11 +489,3 @@ https://valeriolyndon.github.io/Theme-Customiser/theme?t=https://valeriolyndon.g
 For fields that support it, the BBCode format is the same as [MyAnimeList's](https://myanimelist.net/info.php?go=bbcode), however the theme customiser only supports a select few: bold `[b][/b]`, italic `[i][/i]`, underline `[u][/u]`, strikethrough `[s][/s]`, links `[url=][/url]`, and lists `[list][*]item[/list]`. New-lines should be styled simply as `\n`.
 
 Currently, only various `description` fields support BBCode.
-
-## References & Help
-
-If you need any further references or help with JSON I would refer you to:
-* [The Example JSON (GitHub)](https://valeriolyndon.github.io/Theme-Customiser/json/theme_example.json)
-* [My Own Theme JSON (GitHub)](https://valeriolyndon.github.io/MAL-Public-List-Designs/customiser.json)
-* [JSON Reference (Mozilla Docs)](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON)
-* [Learn JSON in 10 Minutes (Web Dev Simplified, YouTube)](https://youtu.be/iiADhChRriM?t=109)
