@@ -1,6 +1,6 @@
 Welcome to the Theme-Customiser wiki!
 
-If you're a list designer wanting to use this with your own design, check out [[Creating your own theme JSON|Creating-your-own-theme-JSON]]. Once you've created at least two theme JSON files, you can check out [[Creating your own collection JSON|Creating-your-own-collection-JSON]].
+If you're a list designer wanting to use this with your own design, check out [[Creating your own JSON|Creating-your-own-JSON]].
 
 ### Current Limitations & Planned Features
 
