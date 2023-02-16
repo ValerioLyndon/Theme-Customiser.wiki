@@ -1,13 +1,3 @@
-# Project WIP
-
-This information is mostly up-to-date as of JSON v0.3. However, this project is still WIP and all information and functionality listed here is subject to major changes. If you wish to use the customiser while it is still in beta, I recommend [[Creating your own instance of the customiser.|Creating-your-own-instance-of-the-customiser.]] Once the JSON is past v1.0, the formatting should no longer have any major changes.
-
-***
-
-***
-
-***
-
 # Preface
 
 To use your own list designs with the customiser, you will need a JSON file that tells the customiser how to put everything together. This page will help you to create one. If you don't know what JSON is, it's a data format which is easy for programming languages to parse and understand. If you don't already know JSON, you should still be able to follow this tutorial. Just keep a close eye on the examples provided and for further help see the [linked references](#references--help).
