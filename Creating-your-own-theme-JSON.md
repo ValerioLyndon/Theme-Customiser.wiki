@@ -232,11 +232,11 @@ The type controls how the option functions and also what input options it provid
 | --- | --- |
 | text | Provides a basic text field. |
 | textarea | Provides an expandable, multi-line text field. |
-| color | Provides a color selector. currently, this is in the form of a text field. |
+| color | Provides a color selector. |
 | toggle | Provides a simple on/off switch, similar to mods. |
 | select | Provides a dropdown menu with preset choices. |
 
-## Text & textarea types
+### Text & textarea types
 
 The `text` and `textarea` types both display text fields. `text` is one line, while `textarea` provides an expandable box. Otherwise, they act the same.
 
@@ -244,13 +244,14 @@ These types both also allow 'qualifiers'. These can be specified within the `typ
 
 Qualifiers provide extra features to both the user and you, the theme developer, that are useful for specific use-cases. This includes special formatting for the replacements, warnings to the user about their errors, and more.
 
-### List of qualifiers
+### List of text/textarea qualifiers
 | Qualifier | Description |
 | --- | --- |
 | content | Formats the output to be a valid value for css "content" properties. This includes adding surrounding double quotes, escaping special characters, and more. |
 | image_url | Formats the output to a url() format and warns the user about url errors. Final result includes the surrounding `url()` text. | 
 | size | Expects a valid CSS size value. |
 | value | Indicates that a generic css value is expected. |
+| url_fragment | Formats the output to be URL-safe. This allows niche use-cases such as custom tag names to be specified and easily used in CSS. |
 
 There's also the mythical 'sub-qualifiers'. Only the `value` qualifier allows these, and I promise that's as crazy as we get though. These are indiciated in the same way as qualifiers, with another slash: `text/value/background-position`.
 
@@ -260,6 +261,22 @@ text/value/background-size
 text/value/opacity
 text/value/object-fit
 ```
+
+### Color type
+
+The color type is a powerful feature that allows the use of a fully-fledged color picker. This type will output an RGB value. If you want more control of the output, you can make use of some qualifiers and sub-qualifiers.
+
+To start with, use the "insert" qualifier. This qualifier will strip the surrounding parentheses from color outputs. So your output will be `255,255,255` instead of `rgb(255,255,255).
+```
+"type": "color/insert"
+```
+
+Then you may also use sub-qualifiers to define the output color type or strip the alpha value. `hsl`, `rgb`, and `hex` sub-quals define the format to return, while `strip_alpha` prevents any transparency values from entering the output. These sub-qualifiers can be combined via an `&` symbol.
+```
+"type": "color/insert/hsl&strip_alpha"
+```
+
+> I recognise this is ugly, thus the qualifier/sub-qualifier format is slated for change in the future when I have a solid plan. [Input on the implementation is welcomed.](https://github.com/ValerioLyndon/Theme-Customiser/issues/new/choose)
 
 ## Description
 
