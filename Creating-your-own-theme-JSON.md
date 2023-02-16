@@ -1,3 +1,7 @@
+*You are here:* [[Home]] > [[Creating your own JSON]] > Creating your own theme JSON
+
+***
+
 # The Basics
 
 Each theme JSON is a dictionary that contains two keys:
