@@ -295,7 +295,7 @@ OR
     ["also replace me!", "i have also been replaced."]
 ]
 ```
-> It is important to note that replacements are always 'global'. As in, they replace **all** instances of the string they find. [Have feedback?](https://github.com/ValerioLyndon/Theme-Customiser/issues/new/choose)
+> It is important to note that replacements will always replace **all** instances of the string they find. [Have feedback?](https://github.com/ValerioLyndon/Theme-Customiser/issues/new/choose)
 
 To utilise the input from user-facing text fields, you may place any number of `{{{insert}}}` texts in the replacement string. As an example, let's replace the background-size with our users' input:
 ```
@@ -462,6 +462,20 @@ Here's an example mod with options if you need the visual:
     }
 }
 ```
+
+### Mod option flags
+
+The `flags` key for options is only able to be used on mod options. It is an array of strings that allow you to define behavioural tweaks. Currently the only string allowed is `"global"`.
+```
+"mod": {
+	…
+	"options": {
+		…
+		"flags": ["global"]
+	}
+}
+```
+The `global` flag makes all replacements on the option affect the **entire** theme CSS. Regularly, replacements only search inside of the mod CSS without affecting the base CSS or other mods. This flag will change this behaviour to affect *everything*. Be careful with this setting as it can easily lead to unintentional results.
 
 ## Requirements and Conflicts
 
