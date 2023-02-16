@@ -1,17 +1,13 @@
-# Preface
+# The Basics
 
 A collection JSON allows you to create sets of themes that users can browse through on the main page. These collections link to theme JSONs which will do the actual customisation of themes.
 
-# Creating the JSON
+Each collection JSON is a dictionary that contains two keys:
 
-The format of collections is very similar to a theme JSON, but with multiple entries and less information. The basic layout of any collection is a dictionary that contains:
+- A `json_version` key.
+- A `themes` key which contains an array of basic information for each theme and a URL to their theme JSON.
 
-- A `json_version` key with a float value.
-- A `themes` key with an array of dictionaries for each theme.
-
-A collection can contain as many themes as you want.
-
-Here's a visual example:
+Here's an example of a simplistic collection JSON:
 ```
 {
     "json_version": 0.3,
@@ -25,8 +21,11 @@ Here's a visual example:
     ]
 }
 ```
+The theme data displayed in the above example is basic and all you really need. If you were to save this as a .JSON file and skip to "Using your JSON with the customiser" then it should work right now.
 
-The "json_version" allows for backwards compatibility with older JSON. If you are creating a new JSON, you should set this to the current version available, which is `0.3` right now. All the information on this page is based on this version.
+> For more info on the `json_version`, please reference [["Creating your own JSON"|Creating your own JSON]].
+
+# Collection options in detail
 
 The `themes` key is an array of dictionaries. Each dictionary contains a set of information about the theme. Here is a full list of keys:
 
@@ -105,15 +104,3 @@ Once you've completed your JSON, you can use it with the customiser. First, you 
 ```
 https://valeriolyndon.github.io/Theme-Customiser/?c=https://valeriolyndon.github.io/Theme-Customiser/assets/collection.json
 ```
-
-***
-
-# Notes
-
-## References & Help
-
-If you need any further references or help with the customiser format or JSON I would refer you to:
-* [Example Collection JSON (GitHub)](https://valeriolyndon.github.io/Theme-Customiser/json/collection_example.json)
-* [My Own Theme JSON (GitHub)](https://valeriolyndon.github.io/MAL-Public-List-Designs/customiser.json)
-* [JSON Reference (Mozilla Docs)](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON)
-* [Learn JSON in 10 Minutes (Web Dev Simplified, YouTube)](https://youtu.be/iiADhChRriM?t=109)
