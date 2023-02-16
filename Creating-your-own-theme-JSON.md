@@ -233,6 +233,7 @@ The type controls how the option functions and also what input options it provid
 | text | Provides a basic text field. |
 | textarea | Provides an expandable, multi-line text field. |
 | color | Provides a color selector. |
+| range | Provides a range selector. |
 | toggle | Provides a simple on/off switch, similar to mods. |
 | select | Provides a dropdown menu with preset choices. |
 
@@ -277,6 +278,16 @@ Then you may also use sub-qualifiers to define the output color type or strip th
 ```
 
 > I recognise this is ugly, thus the qualifier/sub-qualifier format is slated for change in the future when I have a solid plan. [Input on the implementation is welcomed.](https://github.com/ValerioLyndon/Theme-Customiser/issues/new/choose)
+
+### Range type
+
+The `range` type is a powerful tool for any number you want to keep within set values. Positions, transparency, blur, and more. You can suffix the values inside replacements, ex. % or px.". Ranges also allow several more option keys to be set: `min`, `max`, and `step`. These three keys all accept either a float or integer value. While technically optional as they will default to valid values, it is recommended to set all three to avoid unwanted behaviour.
+
+`min` defines the minimum allowed value. Must be lower than `max`.
+
+`max` defines the maximum allowed value. Must be higher than `min`.
+
+`step` defines the minimum increment between each value in the range. If set to `0.5`, you would get values such as 1.0, 1.5, 2.0, etc. If set to 0.4 with a minimum of 0.2, you would get 0.2, 0.6, 1.0, 1.4, etc.
 
 ## Description
 
