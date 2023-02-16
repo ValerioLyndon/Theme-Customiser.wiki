@@ -219,7 +219,7 @@ The `options` section contains a set of option dictionaries. You may have as man
 | "type" | string. | yes |
 | "replacements" | array of arrays. | depends on type |
 | "selections" | url string. | depends on type |
-| "default" | boolean. | no |
+| "default" | various, depending on `type` key. | no |
 
 Each option **must** have a `type`. The `name` and `description` are recommended, but optional, while the other keys will vary depending on the `type`.
 
