@@ -1,8 +1,10 @@
 # Preface
 
-To use your own list designs with the customiser, you will need a JSON file that tells the customiser how to put everything together. This page will help you to create one. If you don't know what JSON is, it's a data format which is easy for programming languages to parse and understand. If you don't already know JSON, you should still be able to follow this tutorial. Just keep a close eye on the examples provided and for further help see the [linked references](#references--help).
+To use your own list designs with the customiser, you will need a JSON file that tells the customiser how to put everything together. This page will help you to create one. Before anything else, you should know there exists a [developer mode](https://valeriolyndon.github.io/Theme-Customiser/dev) with built-in validation, preview, and dev tools. I highly recommend making use of this to help everything make sense.
 
-**Terms you should know:**
+If you don't know what JSON is, it's a data format which is easy for programming languages to parse and understand. If you don't already know JSON, you should still be able to follow this tutorial. Just keep a close eye on the examples provided and for further help see the [linked references](#references--help). 
+
+**You should also know some terms:**
 - "string": Text, surrounded by double quotes. E.x: `"My text here"`.
 - "float": A decimal number. E.x: `0.3`, `1.6`.
 - "key(s)": A named item, followed by a value. E.x: `"key": "value"`.
@@ -62,23 +64,25 @@ The `type` key determines which list type your CSS applies to: modern CSS, or cl
 
 ### The css key
 
-The `css` key can accept either a direct URL or the CSS code itself. If using a direct URL, you will have to host the CSS somewhere first. I would recommend Dropbox or Github. If inputting the code itself, you will need to format it so that the JSON will not break. This means keeping everything on one line and escaping various characters.
+The `css` key can accept either a direct URL or the CSS code itself. If using a direct URL, you will have to host the CSS somewhere first. If inputting the code itself, you will need to format it so that the JSON will not break. This means keeping everything on one line and escaping various characters. There is a tool in developer mode that will do this for you.
 
-While this key is optional, it will be something you want almost all the time. After all, this is a custom theme and you must have some custom CSS you want to apply. The use-case for leaving it blank would be if you wish to allocate all functionality to options and/or mods.
+> See [[hosting tips|Hosting tips.]] for help hosting files.
+
+While this key is optional, it will be something you want almost all the time. After all, this is a custom theme and you surely have some custom CSS you want to apply. The use-case for leaving it blank would be if you wish to allocate all functionality to options and/or mods.
 ```
 "css": "https://valeriolyndon.github.io/MAL-Public-List-Designs/Clarity%20Theme/Theme%20-%20Compressed.css"
 ```
 
 ### The supports key
 
-The `supports` key defines what your theme supports. Accepted values are "animelist" and "mangalist".
+The `supports` key defines what your theme supports. Accepted values are "animelist" and "mangalist". This value defaults to supporting both, but if you only support one or the other it is worth specifying to avoid confusion from users.
 ```
 "supports": ["animelist", "mangalist"]
 ```
 
 ### The help & sponsor keys
 
-The `help` key should contain a URL for users to visit and get help. GitHub, a forum thread, whatever you like. It will display at the top of the page with a "?" icon.
+The `help` key should contain a URL for users to visit and get help. GitHub, a forum thread, maybe even your profile, whatever you like. It will display at the top of the page with a "?" icon.
 
 The `sponsor` key should contain a URL for users to visit and support you, be that monetarily or emotionally. Patreon, Ko-Fi, your social profile, etc. It will display at the top of the page with a heart icon.
 
@@ -95,11 +99,11 @@ Some themes work great with all list columns. Many others don't, and that's alri
 
 The columns section comprises a dictionary with three keys: `mode`, `animelist`, and `mangalist`.
 
-The `mode` is optional and allows the choice between "whitelist", "blacklist", and "greylist" functionality. Whitelist (default) means any columns you don't list are set to `false`. Blacklist mode is the opposite, making non-listed columns `true`. Greylist mode sets all unlisted columns to `null` (indeterminate).
-
 The `animelist` and `mangalist` keys each comprise a dictionary of theme columns and their value. Columns must be typed out exactly as they appear on the MyAnimeList [list settings](https://myanimelist.net/editprofile.php?go=listpreferences) page. Valid values for the column keys are `true`, `false`, or `null`. True means an enabled column, false means a disabled column, and null means optional.
 
-~~You are allowed to only specify the animelist or only the mangalist, you don't need both. However you must specify at least one.~~ This is currently broken, awaiting issue [#19](https://github.com/ValerioLyndon/Theme-Customiser/issues/19).
+The `mode` is optional and allows the choice between "whitelist", "blacklist", and "greylist" functionality. Whitelist (default) means any columns you don't list are set to `false`. Blacklist mode is the opposite, making non-listed columns `true`. Greylist mode sets all unlisted columns to `null` (indeterminate).
+
+You are allowed to only specify the animelist or only the mangalist, you don't need both. However you must specify at least one.
 
 Here's an example of a working column section:
 ```
@@ -131,11 +135,18 @@ The `options` section contains a set of option dictionaries. You may have as man
 }
 ```
 
-The `name` and `description` fields function the same as any other names or descriptions with your basic text input. More importantly, you will find the `type`, `replacements`, `default`, and sometimes `selections` keys that control how the option functions.
+### List of option keys
+
+| Key | Value | Required |
+| --- | --- | --- |
+| "name" | string. | recommended |
+| "description" | string. | no |
+| "type" | string. | yes |
+| "replacements" | array of arrays. | depends on type |
+| "selections" | url string. | depends on type |
+| "default" | boolean. | no |
 
 Each option **must** have a `type`. The `name` and `description` are recommended, but optional, while the other keys will vary depending on the `type`.
-
-> `Description` fields can contain some light BBCode. See the [**BBCode**](#bbcode) section for more info.
 
 ## Type
 
@@ -154,7 +165,7 @@ The type controls how the option functions and also what input options it provid
 
 The `text` and `textarea` types both display text fields. `text` is one line, while `textarea` provides an expandable box. Otherwise, they act the same.
 
-These types both also allow sub-types, or 'qualifiers'. These can be specified within the `type` key by adding a slash and then the subtype. For example: `text/image_url` or `textarea/content`.
+These types both also allow 'qualifiers'. These can be specified within the `type` key by adding a slash and then the qualifier. For example: `text/image_url` or `textarea/content`.
 
 Qualifiers provide extra features to both the user and you, the theme developer, that are useful for specific use-cases. This includes special formatting for the replacements, warnings to the user about their errors, and more.
 
@@ -174,6 +185,10 @@ text/value/background-size
 text/value/opacity
 text/value/object-fit
 ```
+
+## Description
+
+The `description` may contain any text you want. You should know that it will display a "read mode" button after a few lines, and that description fields can contain some light BBCode. See the [**BBCode**](#bbcode) section for more info.
 
 ## Replacements && Selections
 
@@ -271,7 +286,9 @@ Here are some useful regex's if you aren't acquainted with them:
 
 Adding a `default` key will autofill a value into the field on page load. This value gives the user a basis to work off of and will be considered the base state of the item. If the current state of the option matches the default value, **no replacements will take place**. Generally, the default value is simply to indicate a basic state to the user and will often match what is already in the base CSS.
 
-Default values work in this way (not applying until modified) as to prevent cluttering up the settings object and as to prevent any major changes from happening before the user has interacted with the item.  [Have feedback?](https://github.com/ValerioLyndon/Theme-Customiser/issues/new/choose)
+Default values work in this way (not applying until modified) as to prevent cluttering up the settings object and as to prevent any major changes from happening before the user has interacted with the item. 
+
+> [Have feedback?](https://github.com/ValerioLyndon/Theme-Customiser/issues/new/choose)
 
 Toggle options accept either `true` or `false` values for default.
 
