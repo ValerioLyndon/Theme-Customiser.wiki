@@ -7,7 +7,7 @@ As a list designer, you may wish to run your own instance of this customiser. As
 
 ### The Downsides
 
-- You won't receive updates from the main branch automatically. This could mean a slower response to critical bugs or MAL changes, and of course no new features.
+- You won't receive updates from the main branch automatically. This could mean a slower response to critical bugs or MAL changes, and of course no new features until you manually pull them to your own fork.
 
 ## I want to run my own instance
 
