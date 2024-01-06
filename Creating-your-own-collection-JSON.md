@@ -42,6 +42,7 @@ The `themes` key is an array of dictionaries. Each dictionary contains a set of 
 | image | url string | no |
 | date | string, formatted as YYYY-MM-DD | no |
 | tags | array of strings, or dictionary of arrays of strings. | no |
+| "supports" | array of strings. | no |
 
 And an example of a filled-out theme:
 ```
@@ -100,6 +101,13 @@ For more advanced use with categorised tags, you can instead use a dictionary. T
 Currently, the only flags allowed are `"beta"` or `"alpha"`, to signal release states to users.
 ```
 "flags": ["beta"]
+```
+
+## "Supports"
+
+The `supports` key defines what your theme supports. Accepted values are "animelist" and "mangalist". This value defaults to supporting both, but if you only support one or the other it is worth specifying to avoid confusion from users.
+```
+"supports": ["animelist", "mangalist"]
 ```
 
 # Using the JSON
