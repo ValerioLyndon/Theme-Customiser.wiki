@@ -4,7 +4,7 @@ Welcome to the Theme-Customiser wiki!
 
 Want to use this with your own design? Check out [[Creating your own JSON|Creating-your-own-JSON]].
 
-Want a bit more control over the Customiser? See the benefits of [[Creating your own instance|Creating-your-own-instance-of-the-customiser.]].
+Want full control over the Customiser? See the upsides and downsides of [[Creating your own instance|Creating-your-own-instance-of-the-customiser.]].
 
 ### Information for users
 
