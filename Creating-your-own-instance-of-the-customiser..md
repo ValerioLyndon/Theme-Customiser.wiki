@@ -1,17 +1,18 @@
-As a list designer, you may wish to run your own instance of this customiser. As long as you can fork a GitHub repository and check for updates when you encounter issues, I would actually encourage this! 
+As a list designer, you may wish to run your own instance of this customiser for full control. If you know how to fork a GitHub repository and check for updates, then you know just about all you need!
 
 ### The Benefits
 
-- You will not have to worry about changes to the customiser modifying how your theme works or seeing 'json out of date' messages.
+- You will not have to worry about changes to the customiser modifying how your theme works.
 - You will have full control over your own theme customisation. Make a custom JSON format, restyle it, do what you want!
 
 ### The Downsides
 
 - You won't receive updates from the main branch automatically. This could mean a slower response to critical bugs or MAL changes, and of course no new features until you manually pull them to your own fork.
+- Interoperability with the JSON collections I manage will be spotty any time this repository is updated. You will have to update often to work with JSON you are not directly managing.
 
 ## I want to run my own instance
 
-It's a simple matter to set up your own customiser.
+It's a relatively simple matter to set up your own customiser.
 
 1. Step 1, have a GitHub account. Yep. Next step!
 2. Fork this project.
