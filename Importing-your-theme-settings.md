@@ -18,7 +18,7 @@ To get the settings from your CSS:
 
 ## Importing your settings
 
-Now that you have your settings copied, or CSS containing settings copied, all you have to do is put it into the Customiser.
+Now that you have your settings copied, all you have to do is put it into the Customiser.
 
 1. Go to the [Customiser's home page](https://valeriolyndon.github.io/Theme-Customiser/).
 2. Find and click the "Import Settings" button. At time of writing, it is located at the top right.
@@ -29,7 +29,7 @@ Now that you have your settings copied, or CSS containing settings copied, all y
 
 ![](https://i.imgur.com/kVGwQP9.gif)
 
-You should be automatically redirected to your theme's customisation page with all your mods and settings installed. If any mistmatches are detected, you may be prompted on what action you want to take. These dialogues should be self-explanatory when read. If there are any errors during application of your settings, such as a missing mod, you will be notified by a popup in the corner of the page.
+You should be automatically redirected to your theme's customisation page with all your mods and settings installed. If any mis-matches are detected, you may be prompted on what action you want to take. These dialogues should be self-explanatory when read. If there are any errors during application of your settings, such as a missing mod, you will be notified by a popup in the corner of the page.
 
 ## Things to beware!
 
