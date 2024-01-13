@@ -37,6 +37,7 @@ Here is a full list of theme keys and their accepted values.
 | --- | --- | --- |
 | "name" | string. | recommended |
 | "author" | string. | recommended |
+| "author_url" | url string. | no |
 | "type" | "modern" or "classic". | recommended |
 | "css" | string. Either a URL or direct CSS. | no |
 | "supports" | array of strings. | no |
