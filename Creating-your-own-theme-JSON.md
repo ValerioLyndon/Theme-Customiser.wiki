@@ -47,7 +47,7 @@ Here is a full list of theme keys and their accepted values.
 | "cover" | boolean. | no |
 | "background" | boolean. | no |
 | "style" | array of integers. | no |
-| "category" | integer. | no |
+| "category" | array of integers. | no |
 | "preview" | mixed dictionary. | no |
 | "options" | dictionary of option dictionaries. See [adding theme options](#adding-theme-options). | no |
 | "mods" | dictionary of mod dictionaries. See [adding modifications](#adding-modifications-mods). | no |
@@ -105,9 +105,9 @@ Default behaviour assumes your theme supports all styles.
 
 ### The category key
 
-If your theme displays best when starting on a specific category page, use this key to specify by giving it a category ID number as an integer. Users can change this setting in their [list preferences](https://myanimelist.net/editprofile.php?go=listpreferences) under "Default Status Selected". This key informs which Customiser preview page will be displayed and what install instructions will be displayed to the user.
+If your theme displays best when starting on a specific category page, use this key to specify by giving it one or more category ID numbers as integers. Users can change this setting in their [list preferences](https://myanimelist.net/editprofile.php?go=listpreferences) under "Default Status Selected". This key informs which Customiser preview page will be displayed and what install instructions will be displayed to the user.
 ```
-"category": 7
+"category": [7]
 ```
 
 Categories use the same numbers as the lists themselves. To find the category number, see the `status=#` text in the URL when you visit a category on your list page.
