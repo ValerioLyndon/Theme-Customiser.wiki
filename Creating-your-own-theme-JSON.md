@@ -416,15 +416,18 @@ The `mods` section contains a set of mod dictionaries. Each mod ID must be uniqu
 ```
 
 ### List of mod keys.
-| name | string. | recommended |
+
+| Key | Value | Required |
 | --- | --- | --- |
+| name | string. | recommended |
 | description | string. | optional |
-| css | dictionary of additional CSS. | recommended. Do not use with "url" |
+| css | dictionary of additional CSS. | optional. Do not use with "url" |
+| url | url string. | optional. Do not use with "css" |
 | requires | array of mod ID strings. | optional |
 | conflicts | array of mod ID strings. | optional |
-| url | url string. | optional. Use instead of "css" |
 | options | dictionary of option dictionaries. | optional |
 | tags | array of strings, or dictionary of arrays of strings. | optional |
+| flags | array of strings. | optional |
 
 Let's dive into these keys in more depth, beginning with...
 
