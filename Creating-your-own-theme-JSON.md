@@ -417,7 +417,7 @@ The `mods` section contains a set of mod dictionaries. Each mod ID must be uniqu
 
 ### List of mod keys.
 | name | string. | recommended |
-| --- | --- |
+| --- | --- | --- |
 | description | string. | optional |
 | css | dictionary of additional CSS. | recommended. Do not use with "url" |
 | requires | array of mod ID strings. | optional |
