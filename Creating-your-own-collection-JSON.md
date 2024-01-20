@@ -41,8 +41,9 @@ The `themes` key is an array of dictionaries. Each dictionary contains a set of 
 | url | url string, linking to the theme JSON | yes |
 | image | url string | no |
 | date | string, formatted as YYYY-MM-DD | no |
+| date_added | string, formatted as YYYY-MM-DD | no |
 | tags | array of strings, or dictionary of arrays of strings. | no |
-| "supports" | array of strings. | no |
+| supports | array of strings. | no |
 
 And an example of a filled-out theme:
 ```
@@ -71,11 +72,18 @@ A direct link to an image file. Image will be displayed in a 16:9 format at a re
 
 > [Image hosting help & tips.](https://github.com/ValerioLyndon/MAL-Public-List-Designs/wiki/Image-Hosting-Tips)
 
-## Date
+## Dates
 
-A string containing the release date of the theme, formatted as `YYYY-MM-DD`. This field is used for additional sort options. If even one theme in the collection has a date, the date sort will be enabled for users to use.
+There are two date options, both are strings formatted as `YYYY-MM-DD` and are used for additional sort options. If even one theme in the collection has a date, the date sort will be enabled for users to use.
+
+The `date` key should contain the release date of the theme. 
 ```
 "date": "2022-08-14"
+```
+
+The `date_added` key should contain the date the theme was added to the customiser. 
+```
+"date_added": "2024-01-14"
 ```
 
 ## Tags
