@@ -22,7 +22,7 @@ While there are several types of JSON for use with different parts of the Custom
 - - A `json_version` key with a float value.
 - - A key specific to the function of the JSON.
 
-We go into more detail about the second key in the function-specific pages. For now, just know that the `json_version` key allows for backwards and forwards compatibility with different JSON formats. If you are creating a new JSON file, you should set this to the current version available, which is 0.3 right now. All the information on this wiki is based on this version. If you are updating your old JSON, there is a tool in developer mode to assist.
+We go into more detail about the second key in the function-specific pages. For now, just know that the `json_version` key allows for backwards and forwards compatibility with different JSON formats. If you are creating a new JSON file, you should set this to the current version available, which is **0.4** right now. All the information on this wiki is based on this version. If you are updating your old JSON, there is a tool in developer mode to assist.
 
 Now you know, feel free to proceed to any of the function-specific tutorial pages:
 
